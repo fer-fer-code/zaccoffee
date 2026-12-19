@@ -213,6 +213,20 @@ a {
   color: var(--husk);
 }
 
+/* a small label over what it names: "Our mission", "Meet the Founder", "Email" on Contact. Set like the other
+   small labels ("Coming soon", the footer's group names), so the words under it stay the larger thing; gold
+   inside the raised panels. (Its rule went missing on 03.11 with the old home page, and these headings fell back
+   to the browser's own: a large bold line with wide gaps above and below.) */
+.eyebrow {
+  margin: 0;
+  color: var(--husk);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
 /* ------------------------------------------------------------------ */
 /* Buttons                                                             */
 /* ------------------------------------------------------------------ */
@@ -900,19 +914,21 @@ html:has(> body.home) {
   outline-offset: 2px;
 }
 
-/* the film again: a quiet button in the corner, dark on the light grey */
+/* the film again: a quiet button in the corner, in the deep gold of the menu's letters (the black it had was the
+   loudest thing on the light screen after the menu itself); the text still reads at 5.9:1 on the white */
 .start__film {
   position: absolute;
   right: max(var(--gutter), env(safe-area-inset-right));
   bottom: max(var(--s-5), env(safe-area-inset-bottom));
-  border-color: rgba(18, 13, 9, 0.28);
-  background: rgba(255, 255, 255, 0.45);
-  color: var(--espresso);
+  border-color: rgba(159, 111, 47, 0.5);
+  background: rgba(255, 255, 255, 0.4);
+  color: #8a5a24;
 }
 
 .start__film:hover {
-  border-color: var(--espresso);
+  border-color: #8a5a24;
   background: rgba(255, 255, 255, 0.75);
+  color: #6f4618;
 }
 
 .start__film:focus-visible {
