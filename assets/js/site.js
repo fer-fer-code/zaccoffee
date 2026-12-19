@@ -71,7 +71,7 @@
   // that come in together follow each other by a beat. What is on screen when the page opens is never hidden, and
   // nothing moves for people who turn motion off (or without this script).
   const rising = document.querySelectorAll(
-    ".gallery > li, .founder, .principles, .comments, .contact-list > div",
+    ".gallery > li, .founder, .principles, .comments, .contact-list > div, .journey__step",
   );
   if (rising.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const groups = new Map();              // what is watched -> what rises when it comes into view

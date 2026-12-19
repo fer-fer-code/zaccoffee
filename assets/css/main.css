@@ -96,6 +96,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--head-h);
   background: var(--espresso);
+  color-scheme: dark; /* scrollbars, autofill and the browser's own controls in the dark too */
 }
 
 /* the ground is one flat colour, so the film and the photos can fade into it without a seam */
@@ -1434,6 +1435,99 @@ html:has(> body.home) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Products: from the tree to the cup (19.12)                          */
+/* ------------------------------------------------------------------ */
+
+/* the steps in the order they happen: on wide screens one row read left to right, like the film; three to a row on
+   tablets; on phones a list, each step's small photo beside its words. Below the photo-and-text block, not in it:
+   the page's photo stays beside the text only */
+.journey {
+  padding: var(--s-8) 0 var(--s-9);
+  counter-reset: step;
+}
+
+.journey__steps {
+  display: grid;
+  gap: var(--s-5);
+  margin: var(--s-7) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey__step {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-4);
+  counter-increment: step;
+}
+
+.journey__frame {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 3px;
+  background: var(--roast);
+}
+
+.journey__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the step's number in gold before its name: the order is the point */
+.journey__name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  margin: 0;
+  color: var(--crema);
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.journey__name::before {
+  content: counter(step);
+  color: var(--gold);
+  font-size: 1.25em;
+  font-variant-numeric: lining-nums; /* the serif's old-style 1 reads as an I */
+  line-height: 1;
+}
+
+.journey__text {
+  margin: var(--s-1) 0 0;
+  color: var(--husk);
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+@media (min-width: 760px) {
+  .journey__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-7) var(--s-5);
+  }
+
+  .journey__step {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start; /* a step with a shorter line keeps its name level with the others */
+    align-items: start;
+  }
+}
+
+@media (min-width: 1120px) {
+  .journey__steps {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .journey__name {
+    font-size: 22px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* Footer (every page)                                                 */
 /* ------------------------------------------------------------------ */
 
@@ -1562,22 +1656,34 @@ html:has(> body.home) {
   }
 }
 
-/* phones: the whole footer on one centre line, from the logo down to the copyright */
+/* phones: the whole footer on one centre line, from the logo down to the copyright; a group's links side by side,
+   wrapping, each still 44 px tall (one under the other, the footer was longer than a short page, 19.12) */
 @media (max-width: 639px) {
   .site-foot__top,
   .site-foot__bottom {
     text-align: center;
   }
 
+  .site-foot__top {
+    gap: var(--s-6);
+    padding: var(--s-8) 0 var(--s-6);
+  }
+
+  .site-foot ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: var(--s-5);
+  }
+
   .site-foot ul a {
     display: inline-flex;
   }
 
-  /* one line under the other, an even 44 px apart */
   .site-foot__bottom {
-    flex-direction: column;
     align-items: center;
-    gap: 0;
+    justify-content: center;
+    gap: 0 var(--s-5);
   }
 
   .site-foot__bottom > * {
